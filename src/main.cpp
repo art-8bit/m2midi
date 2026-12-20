@@ -65,8 +65,17 @@ void setup() {
     // ──────────────────────────────────────────────────────────────
     auto cfg = M5.config();
     M5Cardputer.begin(cfg, true);
-    M5Cardputer.Display.setRotation(1);
+
+    // Cardputer сразу стартует в альбомном режиме 240x135. Номер rotation для
+    // этой ориентации изменился в M5GFX 0.3.0: было 1, стало 0. Поэтому не
+    // задаём константу, а просто страхуемся, если экран оказался вертикальным.
+    if (M5Cardputer.Display.width() < M5Cardputer.Display.height()) {
+        M5Cardputer.Display.setRotation((M5Cardputer.Display.getRotation() + 1) & 3);
+    }
     M5Cardputer.Display.setBrightness(120);
+    Serial.printf("[HW] Display %dx%d rotation=%u\n",
+                  M5Cardputer.Display.width(), M5Cardputer.Display.height(),
+                  M5Cardputer.Display.getRotation());
 
     // Экран загрузки
     M5Cardputer.Display.fillScreen(C_BG);
@@ -84,8 +93,8 @@ void setup() {
     // ──────────────────────────────────────────────────────────────
     // M5Canvas по умолчанию выделяет спрайт в PSRAM, которого нет на Cardputer
     g_canvas.setPsram(false);
-    // У спрайта rotation 0: его размеры уже совпадают с альбомным дисплеем.
-    // setRotation(1) поменял бы 240x135 местами и текст стал бы вертикальным.
+    // Холст рисуем в альбомной ориентации 240x135 и выводим на дисплей без
+    // дополнительного поворота.
     g_canvas.setRotation(0);
     g_canvas.createSprite(SCREEN_W, SCREEN_H);
     g_canvas.setTextWrap(false);
