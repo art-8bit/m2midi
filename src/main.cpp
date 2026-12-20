@@ -19,8 +19,17 @@
  */
 
 #include <Arduino.h>
+// Сообщаем Arduino-фреймворку, что BLE используется: без этого initArduino()
+// освобождает память BLE, и nimble_port_init() падает в btdm_controller_init().
+#include <esp32-hal-alloc-ble-mem.h>
 #include <M5Cardputer.h>
 #include <M5Unified.h>
+
+// M5Cardputer определяет макрос SHIFT, конфликтующий с Control Surface
+#ifdef SHIFT
+#undef SHIFT
+#endif
+
 #include <Control_Surface.h>
 
 // Наши модули
@@ -40,20 +49,16 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 void setup() {
-  Control_Surface.begin();
-  initBleMidi();
     // ──────────────────────────────────────────────────────────────
     //  ИНИЦИАЛИЗАЦИЯ ОБОРУДОВАНИЯ
     // ──────────────────────────────────────────────────────────────
-    setCpuFrequencyMhz(80);
-
     Serial.begin(115200);
     delay(500);
     
     Serial.println("\n\n[BOOT] ════════════════════════════════════════════════════════");
     Serial.println("[BOOT] Cardputer BLE MIDI Keyboard + Matrix");
     Serial.println("[BOOT] Using tttapa/Control Surface");
-    Serial.printf("[BOOT] CPU Frequency: %d MHz\n", getCpuFrequencyMhz());
+    Serial.printf("[BOOT] CPU Frequency: %u MHz\n", getCpuFrequencyMhz());
 
     // ──────────────────────────────────────────────────────────────
     //  M5STACK ИНИЦИАЛИЗАЦИЯ
@@ -77,9 +82,16 @@ void setup() {
     // ──────────────────────────────────────────────────────────────
     //  ХОЛСТ ДЛЯ ДВОЙНОЙ БУФЕРИЗАЦИИ
     // ──────────────────────────────────────────────────────────────
+    // M5Canvas по умолчанию выделяет спрайт в PSRAM, которого нет на Cardputer
+    g_canvas.setPsram(false);
+    // У спрайта rotation 0: его размеры уже совпадают с альбомным дисплеем.
+    // setRotation(1) поменял бы 240x135 местами и текст стал бы вертикальным.
+    g_canvas.setRotation(0);
     g_canvas.createSprite(SCREEN_W, SCREEN_H);
     g_canvas.setTextWrap(false);
-    Serial.println("[HW] Canvas created");
+    Serial.printf("[HW] Canvas %dx%d parent=%p display=%p\n",
+                  g_canvas.width(), g_canvas.height(),
+                  (void *)g_canvas.getParent(), (void *)&M5Cardputer.Display);
 
     // ──────────────────────────────────────────────────────────────
     //  ИНИЦИАЛИЗАЦИЯ СДВИГОВЫХ РЕГИСТРОВ

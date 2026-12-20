@@ -4,9 +4,8 @@
 BluetoothMIDI_Interface MIDI_OUTPUT;
 
 void initBleMidi() {
-
-    MIDI_OUTPUT.begin();
-
+    // Control_Surface.begin() уже инициализирует все MIDI-интерфейсы,
+    // включая MIDI_OUTPUT, поэтому повторный begin() не нужен.
     Serial.println("[BLE] MIDI started");
 }
 

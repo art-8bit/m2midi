@@ -9,16 +9,11 @@
 
 #include <Control_Surface.h>
 
-#include <esp_bt.h>
-
-typedef struct BLEPwrEntry {
-    const char* label;
-    esp_power_level_t value;
-} BLEPwrEntry;
+#include "types.h"
 
 // Глобальный BLE MIDI интерфейс
 extern BluetoothMIDI_Interface MIDI_OUTPUT;
-  
+
 static constexpr BLEPwrEntry BLE_PWR_TABLE[] = {
     {"-12dBm", ESP_PWR_LVL_N12},
     {"  0dBm", ESP_PWR_LVL_N0 },

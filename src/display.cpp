@@ -1,5 +1,6 @@
 #include "display.h"
 #include "app_state.h"
+#include <M5Cardputer.h>
 #include "config.h"
 #include "types.h"
 #include "ble_midi_handler.h"
@@ -266,6 +267,8 @@ void redraw() {
         drawPlay();
     }
     
-    g_canvas.pushSprite(0, 0);
+    // Передаём дисплей явно: родитель у глобального M5Canvas может быть
+    // неинициализирован из-за порядка статической инициализации.
+    g_canvas.pushSprite(&M5Cardputer.Display, 0, 0);
     g_needRedraw = false;
 }

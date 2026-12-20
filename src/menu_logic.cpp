@@ -8,18 +8,9 @@
 #include "esp_bt.h"
 
 void applyBlePower() {
-    esp_power_level_t level;
-    switch (g_ble_pwr) {
-        case 0: level = ESP_PWR_LVL_N12; break;
-        case 1: level = ESP_PWR_LVL_N9; break;
-        case 2: level = ESP_PWR_LVL_N6; break;
-        case 3: level = ESP_PWR_LVL_N3; break;
-        case 4: level = ESP_PWR_LVL_P3; break;
-        case 5: level = ESP_PWR_LVL_P6; break;
-        case 6: level = ESP_PWR_LVL_P9; break;
-        default: level = ESP_PWR_LVL_P3; break;
-    }
-    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT, level);
+    if (g_ble_pwr < 0 || g_ble_pwr >= BLE_PWR_COUNT) return;
+    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT,
+                         BLE_PWR_TABLE[g_ble_pwr].level);
 }
 
 bool handleMenuInput(unsigned long now) {
@@ -99,17 +90,11 @@ bool handleMenuInput(unsigned long now) {
         if (enter_pressed) {
             if (g_menu_sel == static_cast<int>(MenuItemID::PLAY)) {
                 g_appMode = AppMode::PLAY;
-oid applyBlePower() {
-    esp_power_level_t level;
-    switch (g_ble_pwr) {
-        case 0: level = ESP_PWR_LVL_N12; break;
-        case 1: level = ESP_PWR_LVL_N9; break;
-        case 2: level = ESP_PWR_LVL_N6; break;
-        case 3: level = ESP_PWR_LVL_N3; break;
-        case 4: level = ESP_PWR_LVL_P3; break;
-        case 5: level = ESP_PWR_LVL_P6; break;
-        case 6: level = ESP_PWR_LVL_P9; break;
-        default: level = ESP_PWR_LVL_P3; break;
+                g_last_nav_ms = now;
+                redraw_needed = true;
+            }
+        }
     }
-    esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT, level);
+
+    return redraw_needed;
 }
