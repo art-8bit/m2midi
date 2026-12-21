@@ -1,6 +1,6 @@
 # M2MIDI — BLE MIDI-клавиатура для M5Stack Cardputer
 
-[English](README.en.md) | **Русский**
+[English](README.en.md) | **Русский** | [中文](README.zh-CN.md)
 
 Прошивка превращает **M5Stack Cardputer (ESP32-S3)** в BLE MIDI-контроллер. Устройство можно подключать как MIDI-клавиатуру по Bluetooth LE (например, к DAW/хосту, поддерживающему BLE MIDI) и играть нотами как со встроенной клавиатуры Cardputer, так и с внешней матричной клавиатуры.
 
