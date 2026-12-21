@@ -79,11 +79,19 @@ void drawStatusBar() {
 void drawMenu() {
     g_canvas.fillRect(0, CONTENT_Y, SCREEN_W, CONTENT_H, C_BG);
 
-    static constexpr int ITEM_H  = 16;
+    static constexpr int ITEM_H  = 14;  // 7 пунктов + строка подсказок влезают в 135 px
     static constexpr int MENU_W  = 218;
     static constexpr int MENU_X  = (SCREEN_W - MENU_W) / 2;
     static constexpr int START_Y = CONTENT_Y + 2;
     static constexpr int VAL_X   = MENU_X + 128;
+    static constexpr int HINT_Y  = SCREEN_H - 8;
+
+    // Нижний пункт меню не должен заходить на строку подсказок кнопок.
+    static_assert(
+        START_Y + (static_cast<int>(MenuItemID::COUNT) - 1) * ITEM_H
+                + (ITEM_H - 2) < HINT_Y,
+        "Menu overlaps the key hints"
+    );
 
     g_canvas.setTextSize(1);
 
@@ -156,7 +164,7 @@ void drawMenu() {
 
     // Подсказка внизу
     g_canvas.setTextColor(C_GRAY_DK);
-    g_canvas.setCursor(3, SCREEN_H - 8);
+    g_canvas.setCursor(3, HINT_Y);
     g_canvas.setTextSize(1);
     g_canvas.print("I/K:nav  J/L:val  Enter:play");
 }
