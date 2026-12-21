@@ -59,10 +59,10 @@
 
 | Клавиша | Действие |
 |---|---|
-| `;` (I) | вверх по меню |
-| `.` (K) | вниз по меню |
-| `,` (J) | уменьшить значение |
-| `/` (L) | увеличить значение |
+| `;` | вверх по меню |
+| `.` | вниз по меню |
+| `,` | уменьшить значение |
+| `/` | увеличить значение |
 | `Enter` | войти в Play Mode (пункт `Play Mode`) |
 
 ### Режим игры (Play Mode)
@@ -84,7 +84,7 @@
 
 ## Готовые прошивки
 
-- Готовый слитый bin для M5Burner: [`release/m2midi-v1.0.1-cardputer-adv.bin`](release/m2midi-v1.0.1-cardputer-adv.bin) (записывать с адреса `0x0`).
+- Готовый слитый bin для M5Burner: [`release/m2midi-v1.0.2-cardputer-adv.bin`](release/m2midi-v1.0.2-cardputer-adv.bin) (записывать с адреса `0x0`).
 - Инструкция по публикации в M5Burner и тексты описаний: [`PUBLISHING.md`](PUBLISHING.md).
 - Все релизы: <https://github.com/art-8bit/m2midi/releases>.
 

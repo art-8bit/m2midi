@@ -59,10 +59,10 @@
 
 | 按键 | 动作 |
 |---|---|
-| `;` (I) | 向上移动 |
-| `.` (K) | 向下移动 |
-| `,` (J) | 减小数值 |
-| `/` (L) | 增大数值 |
+| `;` | 向上移动 |
+| `.` | 向下移动 |
+| `,` | 减小数值 |
+| `/` | 增大数值 |
 | `Enter` | 进入演奏模式（`Play Mode` 项） |
 
 ### 演奏模式（Play Mode）
@@ -84,7 +84,7 @@
 
 ## 预编译固件
 
-- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.1-cardputer-adv.bin`](release/m2midi-v1.0.1-cardputer-adv.bin)（从地址 `0x0` 开始烧录）。
+- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.2-cardputer-adv.bin`](release/m2midi-v1.0.2-cardputer-adv.bin)（从地址 `0x0` 开始烧录）。
 - M5Burner 发布说明与简介文本：[`PUBLISHING.md`](PUBLISHING.md)。
 - 所有版本：<https://github.com/art-8bit/m2midi/releases>。
 

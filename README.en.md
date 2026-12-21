@@ -59,10 +59,10 @@ By default, [`src/config.h`](src/config.h) defines a 4×10 map (values are semit
 
 | Key | Action |
 |---|---|
-| `;` (I) | move up |
-| `.` (K) | move down |
-| `,` (J) | decrease value |
-| `/` (L) | increase value |
+| `;` | move up |
+| `.` | move down |
+| `,` | decrease value |
+| `/` | increase value |
 | `Enter` | enter Play Mode (`Play Mode` item) |
 
 ### Play Mode
@@ -84,7 +84,7 @@ The current octave applies to both keyboards.
 
 ## Prebuilt firmware
 
-- Merged bin for M5Burner: [`release/m2midi-v1.0.1-cardputer-adv.bin`](release/m2midi-v1.0.1-cardputer-adv.bin) (flash at `0x0`).
+- Merged bin for M5Burner: [`release/m2midi-v1.0.2-cardputer-adv.bin`](release/m2midi-v1.0.2-cardputer-adv.bin) (flash at `0x0`).
 - M5Burner publishing guide and description texts: [`PUBLISHING.md`](PUBLISHING.md).
 - All releases: <https://github.com/art-8bit/m2midi/releases>.
 

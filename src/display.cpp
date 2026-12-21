@@ -166,7 +166,7 @@ void drawMenu() {
     g_canvas.setTextColor(C_GRAY_DK);
     g_canvas.setCursor(3, HINT_Y);
     g_canvas.setTextSize(1);
-    g_canvas.print("I/K:nav  J/L:val  Enter:play");
+    g_canvas.print(";/.:nav  ,/:val  Enter:play");
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

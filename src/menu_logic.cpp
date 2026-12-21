@@ -22,17 +22,17 @@ bool handleMenuInput(unsigned long now) {
     bool redraw_needed = false;
 
     // ──────────────────────────────────────────────────────────────
-    //  НАВИГАЦИЯ ПО МЕНЮ (I/K)
+    //  НАВИГАЦИЯ ПО МЕНЮ (; / .)
     // ──────────────────────────────────────────────────────────────
     if (debounceOk) {
-        // I — вверх (;)
+        // ; — вверх
         if (M5Cardputer.Keyboard.isKeyPressed(';')) {
             g_menu_sel = (g_menu_sel - 1 + static_cast<int>(MenuItemID::COUNT)) 
                        % static_cast<int>(MenuItemID::COUNT);
             g_last_nav_ms = now;
             redraw_needed = true;
         }
-        // K — вниз (.)
+        // . — вниз
         if (M5Cardputer.Keyboard.isKeyPressed('.')) {
             g_menu_sel = (g_menu_sel + 1) % static_cast<int>(MenuItemID::COUNT);
             g_last_nav_ms = now;
@@ -41,12 +41,12 @@ bool handleMenuInput(unsigned long now) {
     }
 
     // ──────────────────────────────────────────────────────────────
-    //  ИЗМЕНЕНИЕ ЗНАЧЕНИЙ (J/L)
+    //  ИЗМЕНЕНИЕ ЗНАЧЕНИЙ (, и /)
     // ──────────────────────────────────────────────────────────────
     if (debounceOk) {
         int dir = 0;
-        if (M5Cardputer.Keyboard.isKeyPressed(',')) dir = -1;  // J
-        if (M5Cardputer.Keyboard.isKeyPressed('/')) dir = +1;  // L
+        if (M5Cardputer.Keyboard.isKeyPressed(',')) dir = -1;  // , — уменьшить
+        if (M5Cardputer.Keyboard.isKeyPressed('/')) dir = +1;  // / — увеличить
 
         if (dir != 0) {
             MenuItemID item_id = static_cast<MenuItemID>(g_menu_sel);
