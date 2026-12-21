@@ -31,7 +31,7 @@ The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surfac
 - **Board:** M5Stack Cardputer ADV (ESP32-S3).
 - **Display:** built-in, 240x135, landscape.
 - **Built-in keyboard:** used for playing notes and menu navigation.
-- **External matrix (optional):** up to 4 rows × 10 columns.
+- **External matrix (optional):** up to 4 rows × 10 columns (the current firmware reads 8 — see the diagram below).
 
 ### Matrix keyboard pins
 
@@ -44,6 +44,61 @@ The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surfac
 | `SR_DATA_IN` | G13 | Q7 (data from 74HC165) |
 
 Pins are configured in [`src/config.h`](src/config.h).
+
+### Wiring diagram (shift registers)
+
+Minimum parts: one **74HC595** for rows, two **74HC165** for columns, a **74HC14** inverter, and switches at every row/column crossing. Power the registers from **3V3** only, with a common ground with the Cardputer ADV.
+
+```
+                            +3V3
+                              │
+              ┌───────────────┼───────────────┬──────────────┬─────────────┐
+            100nF           100nF           100nF         100nF        100nF
+              │                │                │             │            │
+             GND              GND              GND           GND          GND
+           74HC595         74HC165 #1      74HC165 #2      74HC14      (board)
+
+ Cardputer ADV          74HC595 (rows)
+ ──────────────          ────────────────────────────────────────────────────
+ G3  ─── DS ───────────► 14 DS
+ G4  ─── CLK ──────────► 11 SHCP ───────────────────────────► 2 CP (both 165s)
+ G5  ─── LATCH ────────► 12 STCP
+                         10 /MR ── +3V3
+                         13 /OE ── GND
+                         Q0..Q3 ────────────────────────────► R0..R3 of matrix
+
+ G6  ─── LOAD ──────────────────────────────────────────────► 1 /PL (both 165s)
+ G13 ─── DATA_IN ◄─────────────────────────────────────────── 7 Q7 (165 #2)
+                                                            10 DS (165 #2) ◄── 7 Q7 (165 #1)
+
+ 165 #1: D0..D7 (pins 3-6, 11-14) ◄── C0..C7 via 74HC14
+ 165 #2: D0..D1                   ◄── C8..C9 via 74HC14, other inputs ── GND
+
+ Matrix (one switch at each crossing):
+
+                 C0     C1     C2            C7     C8   C9
+                  │      │      │             │      │    │
+             10kΩ │ 10kΩ │ 10kΩ │     ...     │ 10kΩ │10kΩ │10kΩ   (pull-up to 3V3)
+                  │      │      │             │      │    │
+      R0 ─────────●──────●──────●──── ... ────●──────●────●
+      R1 ─────────●──────●──────●──── ... ────●──────●────●
+      R2 ─────────●──────●──────●──── ... ────●──────●────●   (reserved)
+      R3 ─────────●──────●──────●──── ... ────●──────●────●   (reserved)
+
+ One column Cx:
+     ┌── 10 kΩ ── +3V3
+     ├── switches to R0..R3
+     └──► 74HC14 ──► Dn (74HC165)
+```
+
+**How it works.** The firmware drives one row `LOW` (the others `HIGH`) and reads the columns. A pressed switch pulls its column `LOW`; the 74HC14 turns that into `HIGH` at the 74HC165 input, which the firmware treats as "key pressed". Inactive rows do not affect the read.
+
+**Important:**
+
+- The 74HC14 can be omitted if you invert the read in firmware: `colData = ~colData` in `shiftIn165()`. Then the column connects directly to the 74HC165 input.
+- The current firmware reads only 8 bits per scan, so **C8/C9 are not polled** — 8 columns are actually usable. Reading 10 columns requires 16 bits from two cascaded 74HC165s.
+- Do not feed 5 V into the 74HC165 inputs — 3V3 only.
+- Connect or disconnect the matrix only with power off.
 
 ### Matrix map
 
