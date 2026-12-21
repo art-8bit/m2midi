@@ -37,21 +37,24 @@ void shiftOut595(uint16_t rowData) {
     digitalWrite(SR_LATCH_OUT, LOW);
 }
 
-uint8_t shiftIn165() {
-    uint8_t data = 0;
+uint16_t shiftIn165() {
+    uint16_t data = 0;
     
     // Загружаем данные со входов параллельно
     digitalWrite(SR_LOAD_IN, LOW);
     digitalWrite(SR_LOAD_IN, HIGH);
     
-    // Читаем серийно
-    for (int i = 7; i >= 0; i--) {
-        data |= (digitalRead(SR_DATA_IN) << i);
+    // Читаем серийно: сначала 8 бит второй 165 (C8..C15),
+    // затем 8 бит первой 165 (C0..C7)
+    for (int i = 15; i >= 0; i--) {
+        data |= (static_cast<uint16_t>(digitalRead(SR_DATA_IN)) << i);
         digitalWrite(SR_CLOCK, HIGH);
         digitalWrite(SR_CLOCK, LOW);
     }
-    
-    return data;
+
+    // Строки активны LOW, INPUT HIGH = клавиша не нажата.
+    // Инвертируем и оставляем только используемые столбцы.
+    return (~data) & ((1u << MATRIX_COLS) - 1);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

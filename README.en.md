@@ -31,7 +31,7 @@ The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surfac
 - **Board:** M5Stack Cardputer ADV (ESP32-S3).
 - **Display:** built-in, 240x135, landscape.
 - **Built-in keyboard:** used for playing notes and menu navigation.
-- **External matrix (optional):** up to 4 rows × 10 columns (the current firmware reads 8 — see the diagram below).
+- **External matrix (optional):** up to 4 rows × 10 columns.
 
 ### Matrix keyboard pins
 
@@ -47,16 +47,16 @@ Pins are configured in [`src/config.h`](src/config.h).
 
 ### Wiring diagram (shift registers)
 
-Minimum parts: one **74HC595** for rows, two **74HC165** for columns, a **74HC14** inverter, and switches at every row/column crossing. Power the registers from **3V3** only, with a common ground with the Cardputer ADV.
+Minimum parts: one **74HC595** for rows and two **74HC165** for columns. No inverter is needed — the firmware inverts the read itself. Power the registers from **3V3** only, with a common ground with the Cardputer ADV.
 
 ```
                             +3V3
                               │
-              ┌───────────────┼───────────────┬──────────────┬─────────────┐
-            100nF           100nF           100nF         100nF        100nF
-              │                │                │             │            │
-             GND              GND              GND           GND          GND
-           74HC595         74HC165 #1      74HC165 #2      74HC14      (board)
+              ┌───────────────┼───────────────┬──────────────┐
+            100nF           100nF           100nF         100nF
+              │                │                │             │
+             GND              GND              GND           GND
+           74HC595         74HC165 #1      74HC165 #2
 
  Cardputer ADV          74HC595 (rows)
  ──────────────          ────────────────────────────────────────────────────
@@ -71,8 +71,9 @@ Minimum parts: one **74HC595** for rows, two **74HC165** for columns, a **74HC14
  G13 ─── DATA_IN ◄─────────────────────────────────────────── 7 Q7 (165 #2)
                                                             10 DS (165 #2) ◄── 7 Q7 (165 #1)
 
- 165 #1: D0..D7 (pins 3-6, 11-14) ◄── C0..C7 via 74HC14
- 165 #2: D0..D1                   ◄── C8..C9 via 74HC14, other inputs ── GND
+ 165 #1: D0..D7 (pins 3-6, 11-14) ◄── C0..C7
+ 165 #2: D0..D1 (pins 3, 4)       ◄── C8..C9
+ 165 #2: D2..D7                   ── GND   (unused inputs)
 
  Matrix (one switch at each crossing):
 
@@ -84,19 +85,14 @@ Minimum parts: one **74HC595** for rows, two **74HC165** for columns, a **74HC14
       R1 ─────────●──────●──────●──── ... ────●──────●────●
       R2 ─────────●──────●──────●──── ... ────●──────●────●   (reserved)
       R3 ─────────●──────●──────●──── ... ────●──────●────●   (reserved)
-
- One column Cx:
-     ┌── 10 kΩ ── +3V3
-     ├── switches to R0..R3
-     └──► 74HC14 ──► Dn (74HC165)
 ```
 
-**How it works.** The firmware drives one row `LOW` (the others `HIGH`) and reads the columns. A pressed switch pulls its column `LOW`; the 74HC14 turns that into `HIGH` at the 74HC165 input, which the firmware treats as "key pressed". Inactive rows do not affect the read.
+**How it works.** The firmware drives one row `LOW` (the others `HIGH`). A pressed switch pulls its column `LOW`; unpressed columns stay `HIGH` thanks to the pull-ups. The firmware inverts the 16 bits it reads, so `1` means "key pressed". Both 74HC165s are polled, so all 10 columns work.
 
 **Important:**
 
-- The 74HC14 can be omitted if you invert the read in firmware: `colData = ~colData` in `shiftIn165()`. Then the column connects directly to the 74HC165 input.
-- The current firmware reads only 8 bits per scan, so **C8/C9 are not polled** — 8 columns are actually usable. Reading 10 columns requires 16 bits from two cascaded 74HC165s.
+- Cascade order matters: `DATA_IN` ← `Q7` of the second 165, its `DS` ← `Q7` of the first. That puts `C0..C7` in bits 0..7 and `C8..C9` in bits 8..9.
+- Tie unused inputs of the second 165 (`D2..D7`) to GND.
 - Do not feed 5 V into the 74HC165 inputs — 3V3 only.
 - Connect or disconnect the matrix only with power off.
 
@@ -139,7 +135,7 @@ The current octave applies to both keyboards.
 
 ## Prebuilt firmware
 
-- Merged bin for M5Burner: [`release/m2midi-v1.0.2-cardputer-adv.bin`](release/m2midi-v1.0.2-cardputer-adv.bin) (flash at `0x0`).
+- Merged bin for M5Burner: [`release/m2midi-v1.0.3-cardputer-adv.bin`](release/m2midi-v1.0.3-cardputer-adv.bin) (flash at `0x0`).
 - M5Burner publishing guide and description texts: [`PUBLISHING.md`](PUBLISHING.md).
 - All releases: <https://github.com/art-8bit/m2midi/releases>.
 
