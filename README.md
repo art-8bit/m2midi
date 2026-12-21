@@ -1,8 +1,10 @@
-# M2MIDI — BLE MIDI-клавиатура для M5Stack Cardputer
+# M2MIDI — BLE MIDI-клавиатура для M5Stack Cardputer ADV
 
 [English](README.en.md) | **Русский** | [中文](README.zh-CN.md)
 
-Прошивка превращает **M5Stack Cardputer (ESP32-S3)** в BLE MIDI-контроллер. Устройство можно подключать как MIDI-клавиатуру по Bluetooth LE (например, к DAW/хосту, поддерживающему BLE MIDI) и играть нотами как со встроенной клавиатуры Cardputer, так и с внешней матричной клавиатуры.
+Прошивка превращает **M5Stack Cardputer ADV (ESP32-S3)** в BLE MIDI-контроллер. Устройство можно подключать как MIDI-клавиатуру по Bluetooth LE (например, к DAW/хосту, поддерживающему BLE MIDI) и играть нотами как со встроенной клавиатуры Cardputer ADV, так и с внешней матричной клавиатуры.
+
+> **Целевое устройство — Cardputer ADV.** На обычном Cardputer (v1.1) прошивка не тестировалась, совместимость не гарантируется.
 
 Проект написан на Arduino/PlatformIO и использует библиотеку [tttapa/Control Surface](https://github.com/tttapa/Control-Surface) для BLE MIDI.
 
@@ -10,7 +12,7 @@
 
 - **BLE MIDI** (Bluetooth Low Energy MIDI) через `Control Surface`.
 - **Два источника нот**:
-  - встроенная клавиатура Cardputer;
+  - встроенная клавиатура Cardputer ADV;
   - внешняя матричная клавиатура (сканирование через сдвиговые регистры 74HC595 + 74HC165).
 - Режимы источника: только встроенная / только матрица / обе сразу.
 - Настройки в меню на экране:
@@ -26,7 +28,7 @@
 
 ## Аппаратная часть
 
-- **Плата:** M5Stack Cardputer (ESP32-S3).
+- **Плата:** M5Stack Cardputer ADV (ESP32-S3).
 - **Дисплей:** встроенный, 240x135, landscape.
 - **Встроенная клавиатура:** используется для игры и управления меню.
 - **Внешняя матрица (опционально):** до 4 строк × 10 столбцов.
@@ -82,7 +84,7 @@
 
 ## Готовые прошивки
 
-- Готовый слитый bin для M5Burner: [`release/m2midi-v1.0.0-cardputer.bin`](release/m2midi-v1.0.0-cardputer.bin) (записывать с адреса `0x0`).
+- Готовый слитый bin для M5Burner: [`release/m2midi-v1.0.0-cardputer-adv.bin`](release/m2midi-v1.0.0-cardputer-adv.bin) (записывать с адреса `0x0`).
 - Инструкция по публикации в M5Burner и тексты описаний: [`PUBLISHING.md`](PUBLISHING.md).
 - Все релизы: <https://github.com/art-8bit/m2midi/releases>.
 
@@ -91,7 +93,7 @@
 ### Требования
 
 - [PlatformIO Core](https://platformio.org/) (`pio`)
-- USB-подключение Cardputer
+- USB-подключение Cardputer ADV
 
 ### Команды
 
@@ -131,7 +133,7 @@ pio device monitor -b 115200
 
 ### Ориентация дисплея
 
-Для M5GFX 0.3.x у Cardputer альбомная ориентация 240x135 соответствует `rotation=0`. Жёсткая установка `setRotation(1)` даёт портретный режим. В коде используется проверка:
+Для M5GFX 0.3.x у Cardputer ADV альбомная ориентация 240x135 соответствует `rotation=0`. Жёсткая установка `setRotation(1)` даёт портретный режим. В коде используется проверка:
 
 ```cpp
 if (M5Cardputer.Display.width() < M5Cardputer.Display.height()) {

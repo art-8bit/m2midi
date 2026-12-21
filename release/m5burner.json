@@ -1,15 +1,15 @@
 {
   "name": "M2MIDI",
-  "description": "BLE MIDI keyboard firmware for M5Stack Cardputer",
-  "keywords": "Cardputer, MIDI, BLE, keyboard, Arduino",
+  "description": "BLE MIDI keyboard firmware for M5Stack Cardputer ADV",
+  "keywords": "Cardputer ADV, Cardputer-Adv, MIDI, BLE, keyboard, Arduino",
   "author": "art-8bit",
   "repository": "https://github.com/art-8bit/m2midi",
   "firmware_category": [
     {
-      "Cardputer": {
+      "Cardputer-Adv": {
         "path": "firmware",
         "device": [
-          "Cardputer"
+          "Cardputer-Adv"
         ],
         "default_baud": 1500000
       }

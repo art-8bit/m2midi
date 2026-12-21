@@ -1,8 +1,10 @@
-# M2MIDI — BLE MIDI Keyboard for M5Stack Cardputer
+# M2MIDI — BLE MIDI Keyboard for M5Stack Cardputer ADV
 
 [Русский](README.md) | **English** | [中文](README.zh-CN.md)
 
-Firmware that turns the **M5Stack Cardputer (ESP32-S3)** into a BLE MIDI controller. The device can be connected as a Bluetooth LE MIDI keyboard (for example, to a DAW or any host that supports BLE MIDI) and played using either the Cardputer's built-in keyboard or an external matrix keyboard.
+Firmware that turns the **M5Stack Cardputer ADV (ESP32-S3)** into a BLE MIDI controller. The device can be connected as a Bluetooth LE MIDI keyboard (for example, to a DAW or any host that supports BLE MIDI) and played using either the Cardputer ADV's built-in keyboard or an external matrix keyboard.
+
+> **Target device: Cardputer ADV.** The original Cardputer (v1.1) has not been tested; compatibility is not guaranteed.
 
 The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surface](https://github.com/tttapa/Control-Surface) library for BLE MIDI.
 
@@ -10,7 +12,7 @@ The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surfac
 
 - **BLE MIDI** (Bluetooth Low Energy MIDI) via `Control Surface`.
 - **Two note input sources**:
-  - Cardputer built-in keyboard;
+  - Cardputer ADV built-in keyboard;
   - external matrix keyboard (scanned via 74HC595 + 74HC165 shift registers).
 - Input source modes: built-in only / matrix only / both.
 - On-screen menu settings:
@@ -26,7 +28,7 @@ The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surfac
 
 ## Hardware
 
-- **Board:** M5Stack Cardputer (ESP32-S3).
+- **Board:** M5Stack Cardputer ADV (ESP32-S3).
 - **Display:** built-in, 240x135, landscape.
 - **Built-in keyboard:** used for playing notes and menu navigation.
 - **External matrix (optional):** up to 4 rows × 10 columns.
@@ -82,7 +84,7 @@ The current octave applies to both keyboards.
 
 ## Prebuilt firmware
 
-- Merged bin for M5Burner: [`release/m2midi-v1.0.0-cardputer.bin`](release/m2midi-v1.0.0-cardputer.bin) (flash at `0x0`).
+- Merged bin for M5Burner: [`release/m2midi-v1.0.0-cardputer-adv.bin`](release/m2midi-v1.0.0-cardputer-adv.bin) (flash at `0x0`).
 - M5Burner publishing guide and description texts: [`PUBLISHING.md`](PUBLISHING.md).
 - All releases: <https://github.com/art-8bit/m2midi/releases>.
 
@@ -91,7 +93,7 @@ The current octave applies to both keyboards.
 ### Requirements
 
 - [PlatformIO Core](https://platformio.org/) (`pio`)
-- Cardputer connected via USB
+- Cardputer ADV connected via USB
 
 ### Commands
 
@@ -131,7 +133,7 @@ PlatformIO environment: `esp32-s3-devkitc-1` (see [`platformio.ini`](platformio.
 
 ### Display orientation
 
-For M5GFX 0.3.x on Cardputer, landscape 240x135 corresponds to `rotation=0`. Forcing `setRotation(1)` results in portrait mode. The code uses a safety check instead:
+For M5GFX 0.3.x on Cardputer ADV, landscape 240x135 corresponds to `rotation=0`. Forcing `setRotation(1)` results in portrait mode. The code uses a safety check instead:
 
 ```cpp
 if (M5Cardputer.Display.width() < M5Cardputer.Display.height()) {

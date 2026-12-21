@@ -1,8 +1,10 @@
-# M2MIDI — 适用于 M5Stack Cardputer 的 BLE MIDI 键盘
+# M2MIDI — 适用于 M5Stack Cardputer ADV 的 BLE MIDI 键盘
 
 [Русский](README.md) | [English](README.en.md) | **中文**
 
-本固件可将 **M5Stack Cardputer (ESP32-S3)** 变成 BLE MIDI 控制器。设备可以通过 Bluetooth LE 作为 MIDI 键盘连接（例如连接到支持 BLE MIDI 的 DAW 或主机），并使用 Cardputer 内置键盘或外接矩阵键盘进行演奏。
+本固件可将 **M5Stack Cardputer ADV (ESP32-S3)** 变成 BLE MIDI 控制器。设备可以通过 Bluetooth LE 作为 MIDI 键盘连接（例如连接到支持 BLE MIDI 的 DAW 或主机），并使用 Cardputer ADV 内置键盘或外接矩阵键盘进行演奏。
+
+> **目标设备：Cardputer ADV。** 普通 Cardputer（v1.1）未经测试，不保证兼容。
 
 项目基于 Arduino/PlatformIO 开发，使用 [tttapa/Control Surface](https://github.com/tttapa/Control-Surface) 库实现 BLE MIDI。
 
@@ -10,7 +12,7 @@
 
 - 通过 `Control Surface` 实现 **BLE MIDI**（Bluetooth Low Energy MIDI）。
 - **两种音符输入源**：
-  - Cardputer 内置键盘；
+  - Cardputer ADV 内置键盘；
   - 外接矩阵键盘（通过 74HC595 + 74HC165 移位寄存器扫描）。
 - 输入源模式：仅内置 / 仅矩阵 / 两者同时。
 - 屏幕菜单可设置：
@@ -26,7 +28,7 @@
 
 ## 硬件
 
-- **开发板：** M5Stack Cardputer (ESP32-S3)。
+- **开发板：** M5Stack Cardputer ADV (ESP32-S3)。
 - **屏幕：** 内置 240x135，横屏。
 - **内置键盘：** 用于演奏和菜单操作。
 - **外接矩阵（可选）：** 最多 4 行 × 10 列。
@@ -82,7 +84,7 @@
 
 ## 预编译固件
 
-- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.0-cardputer.bin`](release/m2midi-v1.0.0-cardputer.bin)（从地址 `0x0` 开始烧录）。
+- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.0-cardputer-adv.bin`](release/m2midi-v1.0.0-cardputer-adv.bin)（从地址 `0x0` 开始烧录）。
 - M5Burner 发布说明与简介文本：[`PUBLISHING.md`](PUBLISHING.md)。
 - 所有版本：<https://github.com/art-8bit/m2midi/releases>。
 
@@ -91,7 +93,7 @@
 ### 环境要求
 
 - [PlatformIO Core](https://platformio.org/)（`pio`）
-- 通过 USB 连接的 Cardputer
+- 通过 USB 连接的 Cardputer ADV
 
 ### 命令
 
@@ -131,7 +133,7 @@ PlatformIO 环境：`esp32-s3-devkitc-1`（见 [`platformio.ini`](platformio.ini
 
 ### 屏幕方向
 
-对于 M5GFX 0.3.x，Cardputer 的 240x135 横屏方向对应 `rotation=0`。强制设置 `setRotation(1)` 会进入竖屏模式。代码中使用了安全检查：
+对于 M5GFX 0.3.x，Cardputer ADV 的 240x135 横屏方向对应 `rotation=0`。强制设置 `setRotation(1)` 会进入竖屏模式。代码中使用了安全检查：
 
 ```cpp
 if (M5Cardputer.Display.width() < M5Cardputer.Display.height()) {

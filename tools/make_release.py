@@ -6,7 +6,7 @@ Requires a completed PlatformIO build:
     pio run -e esp32-s3-devkitc-1
 
 Outputs (in release/):
-  * m2midi-v<VERSION>-cardputer.bin  — merged image, flash at 0x0
+  * m2midi-v<VERSION>-cardputer-adv.bin  — merged image, flash at 0x0
   * firmware/*_0xADDR.bin           — individual segments (M5Burner layout)
   * m5burner.json                   — catalog/local import metadata
   * SHA256SUMS                      — checksums for all binary files
@@ -74,7 +74,7 @@ def main() -> None:
     if not ESPTOOL.is_file():
         fail(f"esptool not found: {ESPTOOL} (set ESPTOOL=...)")
 
-    merged = OUT / f"m2midi-v{version}-cardputer.bin"
+    merged = OUT / f"m2midi-v{version}-cardputer-adv.bin"
 
     FW_OUT.mkdir(parents=True, exist_ok=True)
     command = [str(ESPTOOL), "--chip", "esp32s3", "merge-bin", "-o", str(merged)]
@@ -96,15 +96,15 @@ def main() -> None:
 
     metadata = {
         "name": "M2MIDI",
-        "description": "BLE MIDI keyboard firmware for M5Stack Cardputer",
-        "keywords": "Cardputer, MIDI, BLE, keyboard, Arduino",
+        "description": "BLE MIDI keyboard firmware for M5Stack Cardputer ADV",
+        "keywords": "Cardputer ADV, Cardputer-Adv, MIDI, BLE, keyboard, Arduino",
         "author": "art-8bit",
         "repository": "https://github.com/art-8bit/m2midi",
         "firmware_category": [
             {
-                "Cardputer": {
+                "Cardputer-Adv": {
                     "path": "firmware",
-                    "device": ["Cardputer"],
+                    "device": ["Cardputer-Adv"],
                     "default_baud": 1500000,
                 }
             }
