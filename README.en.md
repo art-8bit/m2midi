@@ -80,6 +80,12 @@ The current octave applies to both keyboards.
 - After flashing, the device advertises a BLE MIDI service and should be visible in apps that look for **MIDI over BLE** (DAWs, iOS/macOS MIDI Bluetooth connection dialogs, etc.).
 - It is **normal** for a BLE MIDI controller not to appear as a regular audio/Bluetooth device in the OS Bluetooth settings list. Check connectivity from a BLE MIDI host/app.
 
+## Prebuilt firmware
+
+- Merged bin for M5Burner: [`release/m2midi-v1.0.0-cardputer.bin`](release/m2midi-v1.0.0-cardputer.bin) (flash at `0x0`).
+- M5Burner publishing guide and description texts: [`PUBLISHING.md`](PUBLISHING.md).
+- All releases: <https://github.com/art-8bit/m2midi/releases>.
+
 ## Build and Flash
 
 ### Requirements

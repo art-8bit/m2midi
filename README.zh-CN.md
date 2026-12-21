@@ -80,6 +80,12 @@
 - 烧录后，设备会广播 BLE MIDI 服务，并应能在查找 **MIDI over BLE** 的应用中被发现（如 DAW、iOS/macOS 的蓝牙 MIDI 连接界面等）。
 - BLE MIDI 控制器**不一定**会作为普通音频/蓝牙设备出现在系统蓝牙设置列表中，这是正常现象。请在 BLE MIDI 主机/应用中检查连接。
 
+## 预编译固件
+
+- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.0-cardputer.bin`](release/m2midi-v1.0.0-cardputer.bin)（从地址 `0x0` 开始烧录）。
+- M5Burner 发布说明与简介文本：[`PUBLISHING.md`](PUBLISHING.md)。
+- 所有版本：<https://github.com/art-8bit/m2midi/releases>。
+
 ## 构建与烧录
 
 ### 环境要求
