@@ -1,0 +1,173 @@
+# M2MIDI — BLE MIDI Keyboard for M5Stack Cardputer
+
+[Русский](README.md) | **English**
+
+Firmware that turns the **M5Stack Cardputer (ESP32-S3)** into a BLE MIDI controller. The device can be connected as a Bluetooth LE MIDI keyboard (for example, to a DAW or any host that supports BLE MIDI) and played using either the Cardputer's built-in keyboard or an external matrix keyboard.
+
+The project is built with Arduino/PlatformIO and uses the [tttapa/Control Surface](https://github.com/tttapa/Control-Surface) library for BLE MIDI.
+
+## Features
+
+- **BLE MIDI** (Bluetooth Low Energy MIDI) via `Control Surface`.
+- **Two note input sources**:
+  - Cardputer built-in keyboard;
+  - external matrix keyboard (scanned via 74HC595 + 74HC165 shift registers).
+- Input source modes: built-in only / matrix only / both.
+- On-screen menu settings:
+  - octave (`-2 ... +2`);
+  - velocity (`0 ... 127`);
+  - BLE TX power (`-12 .. +9 dBm`, `N/A`);
+  - MIDI channel (`1 ... 16`);
+  - keyboard source;
+  - matrix keyboard enable/disable.
+- 240x135 **landscape** display with double buffering (`M5Canvas`).
+- Shows current note, velocity, MIDI note number, BLE status, and battery level.
+- Sends `All Notes Off` (CC 123) when leaving Play Mode back to Menu.
+
+## Hardware
+
+- **Board:** M5Stack Cardputer (ESP32-S3).
+- **Display:** built-in, 240x135, landscape.
+- **Built-in keyboard:** used for playing notes and menu navigation.
+- **External matrix (optional):** up to 4 rows × 10 columns.
+
+### Matrix keyboard pins
+
+| Signal | GPIO | Purpose |
+|---|---:|---|
+| `SR_DATA_OUT` | G3 | DS (data for 74HC595) |
+| `SR_CLOCK` | G4 | SH/CP (shared clock) |
+| `SR_LATCH_OUT` | G5 | ST/Latch (74HC595) |
+| `SR_LOAD_IN` | G6 | PL (parallel load, 74HC165) |
+| `SR_DATA_IN` | G13 | Q7 (data from 74HC165) |
+
+Pins are configured in [`src/config.h`](src/config.h).
+
+### Matrix map
+
+By default, [`src/config.h`](src/config.h) defines a 4×10 map (values are semitone offsets from `C` in the current octave; `-1` = unused key):
+
+- Row 0 (white keys): `C D E F G A B C D E`
+- Row 1 (black keys): `C# D# - F# G# A# - C# D# -`
+- Rows 2–3: reserved (`0`, can be reassigned).
+
+## Controls
+
+### Menu
+
+| Key | Action |
+|---|---|
+| `;` (I) | move up |
+| `.` (K) | move down |
+| `,` (J) | decrease value |
+| `/` (L) | increase value |
+| `Enter` | enter Play Mode (`Play Mode` item) |
+
+### Play Mode
+
+| Key/action | Result |
+|---|---|
+| `A S D F G H J K L ;` | white notes (`C ... E`) |
+| `W E T Y U O P` | black notes (`C# ... D#`) |
+| Matrix keyboard | notes according to `MATRIX_MAP` |
+| `Backspace` | return to menu + All Notes Off |
+
+The current octave applies to both keyboards.
+
+## BLE MIDI
+
+- The BLE device name is provided by Control Surface (default: `Control Surface MIDI`).
+- After flashing, the device advertises a BLE MIDI service and should be visible in apps that look for **MIDI over BLE** (DAWs, iOS/macOS MIDI Bluetooth connection dialogs, etc.).
+- It is **normal** for a BLE MIDI controller not to appear as a regular audio/Bluetooth device in the OS Bluetooth settings list. Check connectivity from a BLE MIDI host/app.
+
+## Build and Flash
+
+### Requirements
+
+- [PlatformIO Core](https://platformio.org/) (`pio`)
+- Cardputer connected via USB
+
+### Commands
+
+```bash
+# Build
+pio run -e esp32-s3-devkitc-1
+
+# Flash (set your port)
+pio run -e esp32-s3-devkitc-1 -t upload --upload-port /dev/ttyACM0
+
+# Serial monitor
+pio device monitor -b 115200
+```
+
+PlatformIO environment: `esp32-s3-devkitc-1` (see [`platformio.ini`](platformio.ini)).
+
+## Project Structure
+
+```text
+.
+├── platformio.ini
+└── src/
+    ├── main.cpp              # setup/loop, initialization, main loop
+    ├── config.h              # pins, screen sizes, colors, MIDI/keyboard constants
+    ├── types.h               # app types/enums
+    ├── app_state.h/.cpp      # global state
+    ├── ble_midi_handler.h/.cpp # BLE MIDI (Control Surface)
+    ├── matrix_keyboard.h/.cpp  # 74HC595+74HC165 matrix scanning
+    ├── keyboard_map.h        # built-in keyboard note mapping
+    ├── midi_helpers.h/.cpp   # note/label helpers
+    ├── menu_logic.h/.cpp     # menu logic
+    ├── play_mode.h/.cpp      # play/note handling
+    └── display.h/.cpp        # UI rendering
+```
+
+## Important Technical Notes
+
+### Display orientation
+
+For M5GFX 0.3.x on Cardputer, landscape 240x135 corresponds to `rotation=0`. Forcing `setRotation(1)` results in portrait mode. The code uses a safety check instead:
+
+```cpp
+if (M5Cardputer.Display.width() < M5Cardputer.Display.height()) {
+    M5Cardputer.Display.setRotation((M5Cardputer.Display.getRotation() + 1) & 3);
+}
+```
+
+This keeps the correct landscape mode.
+
+### BLE and arduino-esp32 4.x
+
+In `arduino-esp32 4.4.0` (platform `espressif32 9.0.0`) for ESP32-S3, `CONFIG_BT_NIMBLE_EXT_ADV` is enabled. Control Surface release `2.1.3` uses legacy NimBLE advertising APIs (`ble_gap_adv_*`), which return `BLE_HS_ENOTSUP` in this configuration — the stack starts, but advertising does not, so the device is not visible over BLE.
+
+Fix: use the library author's official branch with extended advertising support:
+
+```ini
+lib_deps =
+    m5stack/M5Cardputer
+    m5stack/M5Unified
+    https://github.com/tttapa/Control-Surface.git#esp32-4.0.0
+```
+
+See: https://github.com/tttapa/Control-Surface/issues/1178.
+
+### Serial/UART
+
+In the production build, `ARDUINO_USB_CDC_ON_BOOT=0`, so `Serial` goes to the hardware UART (UART0), not USB-CDC. For USB-CDC debugging, use a separate debug config with `ARDUINO_USB_CDC_ON_BOOT=1`.
+
+## Debugging
+
+Quick check after flashing:
+
+1. The device boots and shows a 240x135 landscape screen.
+2. The status bar shows the BLE indicator.
+3. A BLE MIDI host/app sees the device (`Control Surface MIDI`).
+4. Key presses send Note On/Off messages.
+5. `Backspace` in Play Mode returns to Menu and sends All Notes Off.
+
+If you need USB logs, build a temporary debug configuration with `ARDUINO_USB_CDC_ON_BOOT=1` and the desired `CORE_DEBUG_LEVEL`, but use the production settings from `platformio.ini` for normal use.
+
+## License
+
+This project is licensed under **GNU GPL v3.0 or later** (SPDX: `GPL-3.0-or-later`). See [`LICENSE`](LICENSE).
+
+This is an intentional choice: the project depends on [Control Surface](https://github.com/tttapa/Control-Surface), which is licensed under GPL-3.0-or-later, so derivative builds/firmware must be distributed under compatible terms.
