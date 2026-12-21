@@ -84,7 +84,7 @@ The current octave applies to both keyboards.
 
 ## Prebuilt firmware
 
-- Merged bin for M5Burner: [`release/m2midi-v1.0.0-cardputer-adv.bin`](release/m2midi-v1.0.0-cardputer-adv.bin) (flash at `0x0`).
+- Merged bin for M5Burner: [`release/m2midi-v1.0.1-cardputer-adv.bin`](release/m2midi-v1.0.1-cardputer-adv.bin) (flash at `0x0`).
 - M5Burner publishing guide and description texts: [`PUBLISHING.md`](PUBLISHING.md).
 - All releases: <https://github.com/art-8bit/m2midi/releases>.
 

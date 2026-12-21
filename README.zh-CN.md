@@ -84,7 +84,7 @@
 
 ## 预编译固件
 
-- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.0-cardputer-adv.bin`](release/m2midi-v1.0.0-cardputer-adv.bin)（从地址 `0x0` 开始烧录）。
+- 用于 M5Burner 的合并 bin：[`release/m2midi-v1.0.1-cardputer-adv.bin`](release/m2midi-v1.0.1-cardputer-adv.bin)（从地址 `0x0` 开始烧录）。
 - M5Burner 发布说明与简介文本：[`PUBLISHING.md`](PUBLISHING.md)。
 - 所有版本：<https://github.com/art-8bit/m2midi/releases>。
 

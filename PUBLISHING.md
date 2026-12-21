@@ -1,6 +1,6 @@
 # Публикация M2MIDI в M5Burner
 
-Версия пакета: **1.0.0**. Репозиторий: <https://github.com/art-8bit/m2midi>.
+Версия пакета: **1.0.1**. Репозиторий: <https://github.com/art-8bit/m2midi>.
 
 **Целевое устройство: M5Stack Cardputer ADV.** Обычный Cardputer (v1.1) не тестировался — не заявляйте совместимость с ним.
 
@@ -8,7 +8,7 @@
 
 | Файл | Что это | Куда заливать |
 |---|---|---|
-| `release/m2midi-v1.0.0-cardputer-adv.bin` | **Основной файл.** Слитый образ: bootloader `0x0`, таблица разделов `0x8000`, `boot_app0` `0xE000`, приложение `0x10000` | **Адрес `0x0`**. Прикладывать к M5Burner **Publish** и к GitHub Release |
+| `release/m2midi-v1.0.1-cardputer-adv.bin` | **Основной файл.** Слитый образ: bootloader `0x0`, таблица разделов `0x8000`, `boot_app0` `0xE000`, приложение `0x10000` | **Адрес `0x0`**. Прикладывать к M5Burner **Publish** и к GitHub Release |
 | `release/firmware/firmware_0x10000.bin` | Только приложение | `0x10000` — для обновления через PlatformIO/OTA, **не** как единственный файл в M5Burner |
 | `release/firmware/bootloader_0x0.bin`, `partitions_0x8000.bin`, `boot_app0_0xe000.bin` | Отдельные сегменты | Только для ручной прошивки по адресам |
 | `release/m5burner.json` + `release/firmware/` | Пакет в формате каталога M5Stack-Firmware | Для публикации в каталоге или локального импорта в M5Burner |
@@ -16,20 +16,20 @@
 Прошивка слитого образа вручную:
 
 ```bash
-esptool --chip esp32s3 write-flash 0x0 release/m2midi-v1.0.0-cardputer-adv.bin
+esptool --chip esp32s3 write-flash 0x0 release/m2midi-v1.0.1-cardputer-adv.bin
 ```
 
-`release/m2midi-v1.0.0-cardputer-adv.bin` собран из тех же четырёх файлов, которые PlatformIO пишет при `pio run -t upload`; адреса совпадают на 100%. M5Stack в документации рекомендует файл, полученный через встроенный **Firmware Exporter** M5Burner — если M5Burner откажет в приёме наш bin, прошейте прошивку на устройство, сделайте `USER CUSTOM → Firmware Exporter` и приложите экспортированный файл.
+`release/m2midi-v1.0.1-cardputer-adv.bin` собран из тех же четырёх файлов, которые PlatformIO пишет при `pio run -t upload`; адреса совпадают на 100%. M5Stack в документации рекомендует файл, полученный через встроенный **Firmware Exporter** M5Burner — если M5Burner откажет в приёме наш bin, прошейте прошивку на устройство, сделайте `USER CUSTOM → Firmware Exporter` и приложите экспортированный файл.
 
 ## Поля формы M5Burner → USER CUSTOM → Publish
 
 | Поле | Значение |
 |---|---|
 | `Name` | `M2MIDI` |
-| `Version` | `1.0.0` |
+| `Version` | `1.0.1` |
 | `Device Type` | `Cardputer-Adv` |
 | `Github` | `https://github.com/art-8bit/m2midi` |
-| `FirmWare` | `release/m2midi-v1.0.0-cardputer-adv.bin` |
+| `FirmWare` | `release/m2midi-v1.0.1-cardputer-adv.bin` |
 | `Cover` | PNG/JPG, горизонтальный; скриншот экрана 240x135 или фото Cardputer ADV с клавиатурой |
 | `Description` | один из вариантов ниже |
 
@@ -49,7 +49,7 @@ esptool --chip esp32s3 write-flash 0x0 release/m2midi-v1.0.0-cardputer-adv.bin
 
 1. В M5Burner нажмите логин в правом верхнем углу и войдите в аккаунт M5Stack Community.
 2. Слева внизу `USER CUSTOM` → `Publish`.
-3. Заполните поля таблицы выше, приложите `m2midi-v1.0.0-cardputer-adv.bin` и обложку.
+3. Заполните поля таблицы выше, приложите `m2midi-v1.0.1-cardputer-adv.bin` и обложку.
 4. `Upload`. После успешной загрузки firmware появится в списке.
 
 > Не указывайте `Cardputer` в `Device Type` и в описании: прошивка предназначена для **Cardputer ADV**.
@@ -63,7 +63,7 @@ python3 tools/make_release.py
 sha256sum -c release/SHA256SUMS
 ```
 
-Затем прошейте `release/m2midi-v1.0.0-cardputer-adv.bin` и проверьте на железе:
+Затем прошейте `release/m2midi-v1.0.1-cardputer-adv.bin` и проверьте на железе:
 
 - экран 240x135 в горизонтальной ориентации;
 - BLE MIDI видно в MIDI-хосте/DAW (`Control Surface MIDI`);
@@ -85,10 +85,12 @@ firmware/
 
 Готовые файлы уже лежат в `release/`. Для попадания в общий каталог нужно сделать fork `M5Stack-Firmware`, добавить свой репозиторий в `firmware-repo.list` и отправить PR. Для локального использования достаточно `USER CUSTOM` → импорт пакета.
 
-## Текст GitHub Release v1.0.0
+## Текст GitHub Release v1.0.1
 
 **RU**
 
+> Исправление визуального наложения нижнего пункта меню на строку подсказок кнопок. Функциональность не изменена.
+> 
 > Первый публичный релиз.
 > - Дисплей Cardputer ADV работает в горизонтальной ориентации 240x135.
 > - Восстановлена BLE-реклама на arduino-esp32 4.x (переход на ветку Control Surface `esp32-4.0.0`): устройство снова находится как BLE MIDI.
@@ -98,6 +100,8 @@ firmware/
 
 **EN**
 
+> Fixed the last menu item overlapping the key-hint line. No functional changes.
+> 
 > First public release.
 > - Cardputer ADV display runs in 240x135 landscape orientation.
 > - BLE advertising restored on arduino-esp32 4.x (Control Surface `esp32-4.0.0` branch): the device is discoverable as BLE MIDI again.
